@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modular Task Manager</title>
+  <style>
+    :root {
+      --bg-light: #f8f9fa;
+      --bg-dark: #1e1f22;
+      --text-light: #1a1a1a;
+      --text-dark: #f1f1f1;
+      --card-light: #ffffff;
+      --card-dark: #2a2c31;
+      --accent: #0078ff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      max-width: 650px;
+      margin: 2.5em auto;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+      display: flex;
+      flex-direction: column;
+      min-height: 90vh;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-light);
+      padding: 0.8em 1em;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px var(--shadow);
+      margin-bottom: 1.5em;
+      transition: background 0.3s;
+    }
+
+    body.dark header {
+      background: var(--card-dark);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.4em;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5em;
+      flex-wrap: wrap;
+    }
+
+    input, button, select {
+      padding: 0.6em 0.8em;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 0.95em;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 1em;
+      flex-grow: 1;
+    }
+
+    li {
+      background: var(--card-light);
+      color: var(--text-light);
+      margin: 0.4em 0;
+      padding: 0.7em;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px var(--shadow);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark li {
+      background: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    li.done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .filter {
+      margin-top: 1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #count {
+      font-size: 0.9em;
+      color: gray;
+    }
+
+    .dark-toggle {
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85em;
+      margin-top: 2em;
+      color: gray;
+      padding: 1em 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body.dark footer {
+      border-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-area">
+      <img class="logo" src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" alt="logo" />
+      <h1>Task Manager</h1>
+    </div>
+    <button id="dark-toggle" class="dark-toggle">🌙 Dark Mode</button>
+  </header>
+
+  <div class="controls">
+    <input id="new-task" type="text" placeholder="Add a new task" />
+    <button id="add-btn">Add</button>
+  </div>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Search tasks..." />
+  </div>
+
+  <ul id="task-list"></ul>
+
+  <div class="filter">
+    <select id="filter">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="done">Done</option>
+    </select>
+    <span id="count"></span>
+  </div>
+
+  <footer>
+    <p>📝 Stay productive. Stay organized. — <strong>Modular Task Manager</strong></p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
